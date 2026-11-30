@@ -152,7 +152,7 @@ class CliTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.cfg = os.path.join(self.tmp.name, "mcpgw.toml")
         port = 1 + (os.getpid() % 20000) + 30000  # nothing listens here
-        Path(self.cfg).write_text(f'[gateway]\nport = {port}\nstate_dir = "{self.tmp.name}"\n'
+        Path(self.cfg).write_text(f'[gateway]\nport = {port}\nstate_dir = \'{self.tmp.name}\'\n'
                                   '[servers.notion]\nprovider = "notion"\n')
 
     def tearDown(self):
