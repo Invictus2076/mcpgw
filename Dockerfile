@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 # mcpgw container image: docker run -p 127.0.0.1:8765:8765 -e MCPGW_API_KEY=... ghcr.io/invictus2076/mcpgw
 
-FROM python:3.13-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./
 COPY mcpgw ./mcpgw
 RUN pip wheel --no-cache-dir --no-deps --wheel-dir /dist .
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="mcpgw" \
       org.opencontainers.image.description="Gateway for Streamable HTTP MCP servers with built-in OAuth 2.1" \
       org.opencontainers.image.source="https://github.com/Invictus2076/mcpgw" \
